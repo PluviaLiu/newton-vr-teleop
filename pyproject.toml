@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "newton-vr-teleop"
+version = "0.1.0"
+description = "WebXR teleoperation examples for the Newton physics engine: hand-tracked cloth interaction with a zero-dependency pose bridge"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "PluviaLiu" }]
+keywords = ["newton", "physics", "webxr", "vr", "teleoperation", "cloth", "robotics"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "newton[examples]",
+]
+
+[project.urls]
+Repository = "https://github.com/PluviaLiu/newton-vr-teleop"
+Newton = "https://github.com/newton-physics/newton"
+
+[project.scripts]
+newton-vr-cloth = "newton_vr_teleop.cloth_teleop:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["newton_vr_teleop"]
